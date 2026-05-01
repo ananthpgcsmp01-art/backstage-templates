@@ -1,0 +1,46 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: python-agent-template
+  title: Python AI Agent
+  description: Create a Python-based AI agent
+spec:
+  owner: team-ai
+  type: service
+
+  parameters:
+    - title: Agent Details
+      required:
+        - name
+        - owner
+      properties:
+        name:
+          type: string
+          title: Agent Name
+        owner:
+          type: string
+          title: GitHub Owner (org/user)
+
+  steps:
+    - id: fetch-base
+      name: Fetch Skeleton
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+
+    - id: publish
+      name: Publish to GitHub
+      action: publish:github
+      input:
+        repoUrl: github.com?owner=${{ parameters.owner }}&repo=${{ parameters.name }}
+        defaultBranch: main
+        description: Python AI Agent - ${{ parameters.name }}
+
+    - id: register
+      name: Register in Catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml

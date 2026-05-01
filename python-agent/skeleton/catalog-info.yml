@@ -1,0 +1,9 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: {{name}}
+  description: Python AI Agent
+spec:
+  type: service
+  owner: team-ai
+  lifecycle: experimental
